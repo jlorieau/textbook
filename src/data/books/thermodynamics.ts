@@ -139,6 +139,42 @@ export const thermodynamicsBook: BookData = defineBook({
         },
       ],
     },
+    {
+      title: '🎲 Entropy and the Second Law',
+      chapters: [
+        {
+          id: 'entropy-carnot-cycle',
+          title: 'Entropy: What is it REALLY? From Heat Engines to Microstates',
+          shortTitle: 'Entropy & the Carnot Cycle',
+          duration: '1:02:28',
+          youtubeId: '15l9p2isW0o',
+          summary:
+            'A glass of water never cools itself by heating a warmer room, even though not a single joule of energy would be lost—entropy is the reason why.',
+          timestamps: [
+            { time: '0:00', seconds: 0, label: 'Introduction' },
+            { time: '2:06', seconds: 126, label: 'History: The Carnot Cycle' },
+            { time: '9:16', seconds: 556, label: 'Carnot Cycle Questions Answered' },
+            { time: '20:18', seconds: 1218, label: 'Macroscopic View: Forms of Entropy' },
+            { time: '25:05', seconds: 1505, label: 'The Second Law' },
+            { time: '30:08', seconds: 1808, label: 'The Clausius Inequality' },
+            { time: '35:46', seconds: 2146, label: 'Spontaneity' },
+            { time: '43:05', seconds: 2585, label: 'Microscopic View: Dispersion of Energy' },
+            { time: '51:20', seconds: 3080, label: "Misconception 1: The Second Law Says We Shouldn't Exist" },
+            { time: '53:52', seconds: 3232, label: 'Misconception 2: Entropy Is Disorder' },
+            { time: '56:16', seconds: 3376, label: 'Misconception 3: ΔG Overrides the Second Law' },
+            { time: '58:05', seconds: 3485, label: 'Misconception 4: Adiabatic Means Isentropic' },
+            { time: '59:05', seconds: 3545, label: 'Misconception 5: Exothermic Means Spontaneous' },
+            { time: '1:00:55', seconds: 3655, label: 'Summary' },
+          ],
+          keyEquations: [
+            'dS = \\frac{\\delta q_{\\text{rev}}}{T}',
+            '\\eta = 1 - \\frac{T_{\\text{cold}}}{T_{\\text{hot}}}',
+            'dS \\geq \\frac{\\delta q}{T}',
+            'S = k_B \\ln \\Omega',
+          ],
+        },
+      ],
+    },
   ],
   referencesTitle: '📚 Bibliography & Reading',
   references: [
