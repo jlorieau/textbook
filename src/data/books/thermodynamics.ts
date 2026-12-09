@@ -2,6 +2,7 @@ import { defineBook, type BookData } from '../../types/book';
 
 export const thermodynamicsBook: BookData = defineBook({
   id: 'thermo',
+  slug: 'thermodynamics',
   volume: 'Volume I',
   title: 'Curriculum in Motion: Thermodynamics',
   seriesTitle: 'Curriculum in Motion',

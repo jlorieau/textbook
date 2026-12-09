@@ -2,6 +2,7 @@
 // src/components/TextbookDashboard.astro
 import { quantumMechanicsBook } from '../data/books/quantum-mechanics';
 import { thermodynamicsBook } from '../data/books/thermodynamics';
+import SkillTreeTeaser from './SkillTreeTeaser.astro';
 
 const qmSlugs = quantumMechanicsBook.chapters.flatMap((ch, idx) => {
   const s = [`${quantumMechanicsBook.id}-ch${idx + 1}-${ch.id}`];
@@ -112,6 +113,8 @@ const thermoPsCount = thermodynamicsBook.chapters.filter((c) => Boolean(c.proble
       </div>
     </div>
   </div>
+
+  <SkillTreeTeaser />
 
   <div class="dashboard-footer">
     <a href="/about/" class="btn-colophon-link">

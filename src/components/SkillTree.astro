@@ -1,0 +1,560 @@
+---
+// src/components/SkillTree.astro
+// The skill tree page: lanes of element tiles joined by prerequisite lines,
+// and a panel describing the selected skill and where it is taught.
+import { SKILLS, SKILL_BY_ID, LANES, layoutTree } from '../data/skills';
+import SkillTile from './SkillTile.astro';
+
+const layout = layoutTree();
+const released = SKILLS.filter((s) => !s.planned);
+const plannedCount = SKILLS.length - released.length;
+const laneOf = (id: string) => SKILL_BY_ID.get(id)!.lane;
+---
+
+<div class="skill-tree-page not-content">
+  <header class="tree-header">
+    <h1 id="_top">Skill tree</h1>
+    <p class="tree-lede">
+      Each video teaches a few skills, sorted by the anchoring concepts the ACS Exams Institute
+      uses to map undergraduate chemistry. Mark a video watched and its skills light up. Solve
+      its problem set and they reach their second rank.
+    </p>
+    <p class="tree-summary" aria-live="polite">
+      <strong data-count="learned">0</strong> of {released.length} skills learned,{' '}
+      <strong data-count="practiced">0</strong> practiced.{' '}
+      {plannedCount > 0 && <span class="tree-summary-planned">{plannedCount} more in production.</span>}
+    </p>
+  </header>
+
+  <div class="tree-scroll" tabindex="-1">
+    <div class="tree-canvas" style={`width:${layout.width}px;height:${layout.height}px`}>
+      {layout.lanes.map((lane) => (
+        <div class="tree-lane" data-lane={lane.id} style={`top:${lane.y}px;height:${lane.height}px`}>
+          <h2 class="lane-label">
+            {lane.numeral && <span class="lane-numeral">{lane.numeral}</span>}
+            <span class="lane-name">{lane.name}</span>
+          </h2>
+        </div>
+      ))}
+
+      <svg
+        class="tree-bonds"
+        width={layout.width}
+        height={layout.height}
+        viewBox={`0 0 ${layout.width} ${layout.height}`}
+        aria-hidden="true"
+      >
+        {layout.edges.map((e) => (
+          <path d={e.d} class="bond" data-from={e.from} data-to={e.to} data-lane={laneOf(e.from)} />
+        ))}
+      </svg>
+
+      {SKILLS.map((skill) => {
+        const p = layout.pos.get(skill.id)!;
+        return (
+          <SkillTile
+            skill={skill}
+            as="button"
+            class="tree-node"
+            style={`left:${p.x}px;top:${p.y}px`}
+            aria-controls="skill-detail"
+            aria-pressed="false"
+            data-select={skill.id}
+          />
+        );
+      })}
+    </div>
+  </div>
+
+  <ul class="tree-legend" aria-label="Tile key">
+    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="open"><span class="tile-symbol">Aa</span></span> Not started</li>
+    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="next"><span class="tile-symbol">Aa</span></span> Ready: its prerequisites are learned</li>
+    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="learned"><span class="tile-symbol">Aa</span></span> Learned: lecture watched</li>
+    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="practiced"><span class="tile-symbol">Aa</span></span> Practiced: problem set solved</li>
+    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="planned"><span class="tile-symbol">Aa</span></span> Video in production</li>
+  </ul>
+
+  <section id="skill-detail" class="skill-detail" aria-live="polite">
+    {SKILLS.map((skill) => {
+      const lane = LANES.find((l) => l.id === skill.lane)!;
+      return (
+        <article class="detail-card" data-detail={skill.id} hidden>
+          <SkillTile skill={skill} size="large" />
+          <div class="detail-body">
+            <p class="detail-lane">
+              {lane.numeral ? <>Anchoring concept {lane.numeral}: {lane.name}</> : lane.name}
+            </p>
+            <h2 class="detail-name">{skill.name}</h2>
+            <p class="detail-outcome">{skill.outcome}</p>
+            <p class="detail-status" data-status-text></p>
+
+            <dl class="detail-facts">
+              {skill.planned ? (
+                <>
+                  <dt>Taught in</dt>
+                  <dd>
+                    <em>{skill.planned}</em>, now in production. The tile fills in once the video is
+                    released.
+                  </dd>
+                </>
+              ) : (
+                <>
+                  <dt>Taught in</dt>
+                  <dd>
+                    <ul class="source-list">
+                      {skill.lectures.map((src) => (
+                        <li>
+                          <a href={src.href}>{src.bookTitle}, chapter {src.chapterNumber}</a>
+                          {src.time && src.youtubeUrl && (
+                            <>, from <a href={src.youtubeUrl} target="_blank" rel="noopener">{src.time} on YouTube</a></>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </>
+              )}
+
+              {skill.maxRank === 2 && (
+                <>
+                  <dt>Practiced in</dt>
+                  <dd>
+                    {skill.practices.length > 0 ? (
+                      <ul class="source-list">
+                        {skill.practices.map((src) => (
+                          <li>
+                            <a href={src.href}>{src.chapterTitle}</a> ({src.bookTitle}, chapter {src.chapterNumber})
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <><em>{skill.practicePlanned}</em>, now in production.</>
+                    )}
+                  </dd>
+                </>
+              )}
+
+              {skill.requires.length > 0 && (
+                <>
+                  <dt>Builds on</dt>
+                  <dd class="chip-row">
+                    {skill.requires.map((id) => {
+                      const s = SKILL_BY_ID.get(id)!;
+                      return (
+                        <button type="button" class="skill-chip" data-select={id}>
+                          <SkillTile skill={s} size="mini" />
+                          {s.name}
+                        </button>
+                      );
+                    })}
+                  </dd>
+                </>
+              )}
+
+              {skill.unlocks.length > 0 && (
+                <>
+                  <dt>Leads to</dt>
+                  <dd class="chip-row">
+                    {skill.unlocks.map((id) => {
+                      const s = SKILL_BY_ID.get(id)!;
+                      return (
+                        <button type="button" class="skill-chip" data-select={id}>
+                          <SkillTile skill={s} size="mini" />
+                          {s.name}
+                        </button>
+                      );
+                    })}
+                  </dd>
+                </>
+              )}
+            </dl>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <p class="tree-footnote">
+    Lanes follow the Anchoring Concepts Content Map of the ACS Examinations Institute (T. Holme
+    et&nbsp;al., <em>J. Chem. Educ.</em> 2018, 95, 238–241, for physical chemistry). Progress is kept
+    in this browser only.
+  </p>
+</div>
+
+<style>
+  .skill-tree-page {
+    --tree-ink: var(--sl-color-white);
+    max-width: 66rem;
+  }
+
+  .tree-header h1 {
+    font-family: var(--qp-tile-serif);
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: var(--tree-ink);
+    margin: 0.5rem 0 0.75rem;
+  }
+
+  .tree-lede {
+    max-width: 38em;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--sl-color-gray-2);
+    margin: 0 0 1rem;
+  }
+
+  .tree-summary {
+    font-size: 1rem;
+    color: var(--sl-color-gray-2);
+    margin: 0 0 1.5rem;
+  }
+  .tree-summary strong {
+    font-variant-numeric: tabular-nums;
+    color: var(--tree-ink);
+  }
+  .tree-summary-planned {
+    color: var(--sl-color-gray-3);
+    margin-left: 0.25em;
+  }
+
+  /* The tree */
+  .tree-scroll {
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    margin: 0 -0.25rem;
+    scrollbar-width: thin;
+  }
+
+  .tree-canvas {
+    position: relative;
+    margin: 0 0.25rem;
+  }
+
+  .tree-lane {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--lane) 5%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--lane) 35%, transparent);
+  }
+  .tree-lane[data-lane='math'] { --lane: var(--qp-lane-math); }
+  .tree-lane[data-lane='energy'] { --lane: var(--qp-lane-energy); }
+  .tree-lane[data-lane='visualization'] { --lane: var(--qp-lane-visualization); }
+
+  .lane-label {
+    position: sticky;
+    left: 16px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 12px 16px 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--sl-color-gray-2);
+  }
+  .lane-numeral {
+    font-family: var(--qp-tile-serif);
+    font-size: 1.15rem;
+    color: var(--lane);
+  }
+
+  .tree-bonds {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .bond {
+    fill: none;
+    stroke: var(--sl-color-gray-5);
+    stroke-width: 1.5;
+    transition: stroke 0.2s, stroke-width 0.2s;
+  }
+  .bond[data-lane='math'] { --lane: var(--qp-lane-math); }
+  .bond[data-lane='energy'] { --lane: var(--qp-lane-energy); }
+  .bond[data-lane='visualization'] { --lane: var(--qp-lane-visualization); }
+  .bond.is-formed {
+    stroke: color-mix(in srgb, var(--lane) 70%, transparent);
+    stroke-width: 2;
+  }
+  .bond.is-related {
+    stroke: var(--tree-ink);
+    stroke-width: 2.5;
+  }
+
+  .tree-node {
+    position: absolute;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .tree-node:hover {
+    transform: translateY(-2px);
+  }
+  .tree-node[aria-pressed='true'] {
+    box-shadow: 0 0 0 3px var(--sl-color-black), 0 0 0 5px var(--tree-ink);
+  }
+  .tree-node:focus-visible,
+  .skill-chip:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 3px;
+  }
+
+  /* Key */
+  .tree-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.4rem;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 2rem;
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-3);
+  }
+  .tree-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .tree-legend .skill-tile.tile-mini {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+  .tree-legend .tile-symbol {
+    font-size: 0.8rem;
+  }
+
+  /* Detail panel */
+  .skill-detail {
+    border-top: 1px solid var(--sl-color-gray-5);
+    padding-top: 1.75rem;
+    scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+  }
+
+  .detail-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.75rem;
+    align-items: start;
+  }
+  .detail-card[hidden] {
+    display: none;
+  }
+
+  .detail-body {
+    max-width: 40em;
+  }
+
+  .detail-lane {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .detail-name {
+    font-family: var(--qp-tile-serif);
+    font-size: 1.85rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--tree-ink);
+    margin: 0.2rem 0 0.6rem;
+  }
+
+  .detail-outcome {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--sl-color-gray-1);
+    margin: 0 0 0.5rem;
+  }
+
+  .detail-status {
+    font-size: 0.92rem;
+    color: var(--sl-color-gray-3);
+    margin: 0 0 1.25rem;
+  }
+
+  .detail-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.75rem 1.25rem;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .detail-facts dt {
+    color: var(--sl-color-gray-3);
+    font-weight: 500;
+    padding-top: 0.1rem;
+  }
+  .detail-facts dd {
+    margin: 0;
+    color: var(--sl-color-gray-2);
+    line-height: 1.5;
+  }
+  .detail-facts a {
+    color: var(--sl-color-text-accent);
+  }
+
+  .source-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .source-list li + li {
+    margin-top: 0.3rem;
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.2rem 0.75rem 0.2rem 0.2rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sl-color-gray-2);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .skill-chip:hover {
+    border-color: var(--sl-color-gray-3);
+    color: var(--tree-ink);
+  }
+
+  .tree-footnote {
+    margin: 3rem 0 1rem;
+    max-width: 48em;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--sl-color-gray-3);
+  }
+
+  @media (max-width: 640px) {
+    .detail-card {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .detail-facts {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+    .detail-facts dd {
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tree-node,
+    .bond {
+      transition: none;
+    }
+    .tree-node:hover {
+      transform: none;
+    }
+  }
+
+  :root[data-theme='light'] .skill-tree-page {
+    --tree-ink: var(--sl-color-black);
+  }
+  :root[data-theme='light'] .tree-node[aria-pressed='true'] {
+    box-shadow: 0 0 0 3px var(--sl-color-white), 0 0 0 5px var(--tree-ink);
+  }
+</style>
+
+<script>
+  import { SKILLS, SKILL_BY_ID, rankOf } from '../data/skills';
+  import { paintSkillStates, onProgress } from '../scripts/skill-progress';
+
+  const STATUS_TEXT: Record<string, string> = {
+    open: 'Not started yet.',
+    next: 'Ready to learn: you have every skill it builds on.',
+    learned: 'Learned.',
+    practiced: 'Learned and practiced.',
+    planned: 'The video for this skill is still in production.',
+  };
+
+  function initSkillTree() {
+    const page = document.querySelector<HTMLElement>('.skill-tree-page');
+    if (!page || page.dataset.ready) return;
+    page.dataset.ready = 'true';
+
+    const panel = page.querySelector<HTMLElement>('#skill-detail')!;
+    let selected: string | null = null;
+
+    function revealTile(id: string) {
+      const scroller = page!.querySelector<HTMLElement>('.tree-scroll')!;
+      const tile = page!.querySelector<HTMLElement>(`.tree-node[data-skill-id="${id}"]`);
+      if (!tile || scroller.scrollWidth <= scroller.clientWidth) return;
+      scroller.scrollLeft = tile.offsetLeft - scroller.clientWidth / 2 + tile.offsetWidth / 2;
+    }
+
+    function select(id: string, opts: { scroll?: boolean } = {}) {
+      if (!SKILL_BY_ID.has(id)) return;
+      selected = id;
+      page!.querySelectorAll<HTMLElement>('[data-detail]').forEach((el) => {
+        el.hidden = el.dataset.detail !== id;
+      });
+      page!.querySelectorAll<HTMLElement>('.tree-node').forEach((el) => {
+        el.setAttribute('aria-pressed', String(el.dataset.skillId === id));
+      });
+      page!.querySelectorAll<SVGPathElement>('.bond').forEach((el) => {
+        el.classList.toggle('is-related', el.dataset.from === id || el.dataset.to === id);
+      });
+      history.replaceState(null, '', `#${id}`);
+      if (opts.scroll) {
+        const rect = panel.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.75) {
+          panel.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        }
+      }
+    }
+
+    page.addEventListener('click', (e) => {
+      const target = (e.target as HTMLElement).closest<HTMLElement>('[data-select]');
+      if (target) select(target.dataset.select!, { scroll: true });
+    });
+
+    onProgress(() => {
+      const statuses = paintSkillStates(page);
+      let learned = 0;
+      let practiced = 0;
+      statuses.forEach((s) => {
+        if (rankOf(s) >= 1) learned++;
+        if (s === 'practiced') practiced++;
+      });
+      page.querySelector('[data-count="learned"]')!.textContent = String(learned);
+      page.querySelector('[data-count="practiced"]')!.textContent = String(practiced);
+
+      page.querySelectorAll<SVGPathElement>('.bond').forEach((el) => {
+        el.classList.toggle('is-formed', rankOf(statuses.get(el.dataset.from!)!) >= 1);
+      });
+      page.querySelectorAll<HTMLElement>('[data-detail]').forEach((el) => {
+        const text = el.querySelector('[data-status-text]');
+        if (text) text.textContent = STATUS_TEXT[statuses.get(el.dataset.detail!)!];
+      });
+
+      if (!selected) {
+        const fromHash = decodeURIComponent(location.hash.slice(1));
+        const firstNext = SKILLS.find((s) => statuses.get(s.id) === 'next');
+        const initial = SKILL_BY_ID.has(fromHash) ? fromHash : (firstNext ?? SKILLS[0]).id;
+        select(initial);
+        revealTile(initial);
+      }
+    });
+  }
+
+  initSkillTree();
+  document.addEventListener('astro:page-load', initSkillTree);
+</script>

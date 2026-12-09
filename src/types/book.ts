@@ -47,6 +47,7 @@ export interface BookPart {
 
 export interface BookData {
   id: string;
+  slug: string; // Route of the book's page (e.g. 'thermodynamics' for /thermodynamics/)
   volume: string;
   title: string;
   seriesTitle?: string; // Series brand prefix (e.g. 'Curriculum in Motion')

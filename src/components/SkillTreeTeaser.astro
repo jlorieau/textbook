@@ -1,0 +1,103 @@
+---
+// src/components/SkillTreeTeaser.astro
+// Homepage strip: every skill as a small tile, in the suggested order.
+import { SKILLS } from '../data/skills';
+import SkillTile from './SkillTile.astro';
+
+const released = SKILLS.filter((s) => !s.planned).length;
+---
+
+<a class="skill-teaser not-content" href="/skills/">
+  <div class="teaser-text">
+    <h2 class="teaser-title">Skill tree</h2>
+    <p class="teaser-count"><strong data-teaser-learned>0</strong> of {released} skills learned</p>
+  </div>
+  <ol class="teaser-tiles" aria-hidden="true">
+    {SKILLS.map((s) => (
+      <li><SkillTile skill={s} size="mini" /></li>
+    ))}
+  </ol>
+</a>
+
+<style>
+  .skill-teaser {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem 2rem;
+    flex-wrap: wrap;
+    margin: 1.25rem 0;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 12px;
+    background: var(--qp-card-bg);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .skill-teaser:hover {
+    border-color: var(--sl-color-gray-4);
+  }
+
+  .skill-teaser:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 3px;
+  }
+
+  .teaser-title {
+    margin: 0;
+    font-family: var(--qp-tile-serif);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--sl-color-white);
+  }
+
+  .teaser-count {
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .teaser-count strong {
+    color: var(--sl-color-white);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .teaser-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0 auto;
+  }
+
+  .teaser-tiles li {
+    margin: 0;
+  }
+
+  @media (max-width: 680px) {
+    .teaser-tiles {
+      margin-left: 0;
+    }
+  }
+
+  :root[data-theme='light'] .teaser-title,
+  :root[data-theme='light'] .teaser-count strong {
+    color: var(--sl-color-black);
+  }
+</style>
+
+<script>
+  import { rankOf } from '../data/skills';
+  import { paintSkillStates, onProgress } from '../scripts/skill-progress';
+
+  onProgress(() => {
+    const teaser = document.querySelector<HTMLElement>('.skill-teaser');
+    if (!teaser) return;
+    const statuses = paintSkillStates(teaser);
+    let learned = 0;
+    statuses.forEach((s) => rankOf(s) >= 1 && learned++);
+    teaser.querySelector('[data-teaser-learned]')!.textContent = String(learned);
+  });
+</script>

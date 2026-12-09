@@ -5,6 +5,7 @@ import ChapterRow from './ChapterRow.astro';
 import CurriculumMap from './CurriculumMap.astro';
 import ChannelBanner from './ChannelBanner.astro';
 import BookReferences from './BookReferences.astro';
+import SkillToast from './SkillToast.astro';
 
 interface Props {
   book: BookData;
@@ -204,6 +205,8 @@ const totalProblemSets = book.chapters.filter((ch) => Boolean(ch.problemSet)).le
 
   <!-- Main YouTube Channel Spotlight -->
   <ChannelBanner />
+
+  <SkillToast />
 </div>
 
 <style>

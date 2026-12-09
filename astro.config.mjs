@@ -18,6 +18,7 @@ export default defineConfig({
       customCss: [
         'katex/dist/katex.min.css',
         './src/styles/custom.css',
+        './src/styles/skills.css',
       ],
       head: [
         {
@@ -48,6 +49,10 @@ export default defineConfig({
         {
           label: '📘 Curriculum in Motion: Quantum Mechanics',
           slug: 'quantum-mechanics',
+        },
+        {
+          label: '🧪 Skill Tree',
+          slug: 'skills',
         },
         {
           label: 'ℹ️ About & Colophon',

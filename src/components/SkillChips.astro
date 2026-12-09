@@ -1,0 +1,92 @@
+---
+// src/components/SkillChips.astro
+// The skills a chapter's lecture teaches, as small tiles linking to the tree.
+import { skillsForChapter } from '../data/skills';
+import SkillTile from './SkillTile.astro';
+
+interface Props {
+  chapterId: string;
+}
+
+const skills = skillsForChapter(Astro.props.chapterId);
+---
+
+{skills.length > 0 && (
+  <div class="chapter-skills not-content">
+    <span class="chapter-skills-label">Skills</span>
+    <ul class="chapter-skills-list">
+      {skills.map((s) => (
+        <li>
+          <a class="chapter-skill" href={`/skills/#${s.id}`}>
+            <SkillTile skill={s} size="mini" />
+            <span>{s.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<style>
+  .chapter-skills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+    margin: -0.5rem 0 1.25rem;
+  }
+
+  .chapter-skills-label {
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .chapter-skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .chapter-skills-list li {
+    margin: 0;
+  }
+
+  .chapter-skill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+  }
+
+  .chapter-skill:hover span {
+    color: var(--sl-color-white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .chapter-skill .skill-tile.tile-mini {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .chapter-skill .skill-tile .tile-symbol {
+    font-size: 0.9rem;
+  }
+
+  :root[data-theme='light'] .chapter-skill:hover span {
+    color: var(--sl-color-black);
+  }
+</style>
+
+<script>
+  import { paintSkillStates, onProgress } from '../scripts/skill-progress';
+
+  onProgress(() => {
+    document.querySelectorAll<HTMLElement>('.chapter-skills').forEach((el) => paintSkillStates(el));
+  });
+</script>

@@ -1,6 +1,7 @@
 ---
 // src/components/ChapterRow.astro
 import type { ChapterData } from '../types/book';
+import SkillChips from './SkillChips.astro';
 
 interface Props {
   chapter: ChapterData;
@@ -35,6 +36,8 @@ const psYouTubeUrl = chapter.problemSet?.youtubeId
   </div>
 
   <p class="chapter-summary-text">{chapter.summary}</p>
+
+  <SkillChips chapterId={chapter.id} />
 
   <!-- Full-Width Lecture Video Card -->
   <div class="video-card lecture-card" data-slug={lectureSlug}>

@@ -1,0 +1,182 @@
+/* Skill tiles: element-style squares used by the skill tree, chapter rows,
+   the progress toast and the homepage. A tile's lane sets --lane; its
+   data-status (open, next, learned, practiced, planned) sets its look. */
+
+:root {
+  --qp-lane-math: #a78bfa;
+  --qp-lane-energy: #fbbf24;
+  --qp-lane-visualization: #22d3ee;
+  --qp-tile-ink: #0f172a;
+  --qp-tile-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+}
+
+:root[data-theme='light'] {
+  --qp-lane-math: #6d28d9;
+  --qp-lane-energy: #b45309;
+  --qp-lane-visualization: #0e7490;
+}
+
+.skill-tile[data-lane='math'] { --lane: var(--qp-lane-math); }
+.skill-tile[data-lane='energy'] { --lane: var(--qp-lane-energy); }
+.skill-tile[data-lane='visualization'] { --lane: var(--qp-lane-visualization); }
+
+.skill-tile {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-grid;
+  grid-template-rows: auto 1fr auto;
+  width: 96px;
+  height: 108px;
+  padding: 6px 7px 8px;
+  border: 1.5px solid var(--sl-color-gray-5);
+  border-radius: 4px;
+  background: var(--sl-color-black);
+  color: var(--sl-color-gray-3);
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.skill-tile .tile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-tile .tile-pips {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.skill-tile .pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0.7;
+}
+
+.skill-tile .pip.pip-planned {
+  border-style: dotted;
+}
+
+.skill-tile .tile-symbol {
+  align-self: center;
+  font-family: var(--qp-tile-serif);
+  font-size: 2.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--sl-color-gray-2);
+}
+
+.skill-tile .tile-name {
+  font-size: 0.72rem;
+  line-height: 1.15;
+  min-height: 2.3em;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+
+/* Ready to learn: every prerequisite learned. */
+.skill-tile[data-status='next'] {
+  border-color: var(--lane);
+  color: var(--sl-color-gray-2);
+}
+.skill-tile[data-status='next'] .tile-symbol {
+  color: var(--sl-color-gray-2);
+}
+
+/* Learned: lecture watched. */
+.skill-tile[data-status='learned'] {
+  border-color: var(--lane);
+  background: color-mix(in srgb, var(--lane) 26%, var(--sl-color-black));
+  color: var(--sl-color-white);
+}
+.skill-tile[data-status='learned'] .tile-symbol {
+  color: var(--lane);
+}
+.skill-tile[data-status='learned'] .pip:first-child,
+.skill-tile[data-status='practiced'] .pip {
+  background: currentColor;
+  opacity: 1;
+}
+
+/* Practiced: problem set solved too. */
+.skill-tile[data-status='practiced'] {
+  border-color: var(--lane);
+  background: var(--lane);
+  color: var(--qp-tile-ink);
+}
+.skill-tile[data-status='practiced'] .tile-symbol {
+  color: var(--qp-tile-ink);
+}
+
+/* In production: a predicted element, drawn as a gap in the table. */
+.skill-tile[data-status='planned'] {
+  border-style: dashed;
+  border-color: var(--sl-color-gray-4);
+  background: transparent;
+  color: var(--sl-color-gray-4);
+}
+.skill-tile[data-status='planned'] .tile-symbol {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--sl-color-gray-3);
+}
+
+:root[data-theme='light'] .skill-tile {
+  background: var(--sl-color-white);
+}
+:root[data-theme='light'] .skill-tile[data-status='learned'] {
+  background: color-mix(in srgb, var(--lane) 16%, white);
+  color: var(--sl-color-black);
+}
+:root[data-theme='light'] .skill-tile[data-status='practiced'] {
+  color: white;
+}
+:root[data-theme='light'] .skill-tile[data-status='practiced'] .tile-symbol {
+  color: white;
+}
+:root[data-theme='light'] .skill-tile[data-status='planned'] {
+  background: transparent;
+}
+
+/* Small tiles: symbol only, for inline use. */
+.skill-tile.tile-mini {
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  grid-template-rows: 1fr;
+  place-items: center;
+  border-width: 1.5px;
+  border-radius: 3px;
+}
+.skill-tile.tile-mini .tile-top,
+.skill-tile.tile-mini .tile-name {
+  display: none;
+}
+.skill-tile.tile-mini .tile-symbol {
+  font-size: 1.05rem;
+}
+
+.skill-tile.tile-large {
+  width: 132px;
+  height: 148px;
+  padding: 9px 10px 12px;
+}
+.skill-tile.tile-large .tile-top {
+  font-size: 0.85rem;
+}
+.skill-tile.tile-large .pip {
+  width: 9px;
+  height: 9px;
+}
+.skill-tile.tile-large .tile-symbol {
+  font-size: 3.2rem;
+}
+.skill-tile.tile-large .tile-name {
+  font-size: 0.85rem;
+}

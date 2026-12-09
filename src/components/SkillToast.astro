@@ -1,0 +1,171 @@
+---
+// src/components/SkillToast.astro
+// When a video is marked watched (or a problem set solved), name the skills
+// it just added to the reader's tree.
+import { SKILLS } from '../data/skills';
+import SkillTile from './SkillTile.astro';
+---
+
+<div class="skill-toast not-content" role="status" aria-live="polite" hidden>
+  <div class="toast-tiles">
+    {SKILLS.map((s) => <SkillTile skill={s} size="mini" hidden />)}
+  </div>
+  <div class="toast-text">
+    <p class="toast-title"></p>
+    <a class="toast-link" href="/skills/">See your skill tree</a>
+  </div>
+  <button type="button" class="toast-close" aria-label="Dismiss">×</button>
+</div>
+
+<style>
+  .skill-toast {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    max-width: min(26rem, calc(100vw - 2.5rem));
+    padding: 0.8rem 0.8rem 0.8rem 0.9rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 8px;
+    background: var(--sl-color-black);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    animation: toast-in 0.22s ease-out;
+  }
+
+  .skill-toast[hidden] {
+    display: none;
+  }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  .toast-tiles {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .toast-tiles .skill-tile.tile-mini {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .toast-tiles .skill-tile[hidden] {
+    display: none;
+  }
+
+  .toast-tiles .tile-symbol {
+    font-size: 1.3rem;
+  }
+
+  .toast-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .toast-title {
+    margin: 0 0 0.2rem;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    color: var(--sl-color-white);
+  }
+
+  .toast-link {
+    font-size: 0.85rem;
+    color: var(--sl-color-text-accent);
+  }
+
+  .toast-close {
+    align-self: flex-start;
+    border: 0;
+    background: none;
+    color: var(--sl-color-gray-3);
+    font-size: 1.3rem;
+    line-height: 1;
+    padding: 0.1rem 0.3rem;
+    cursor: pointer;
+  }
+
+  .toast-close:hover {
+    color: var(--sl-color-white);
+  }
+
+  :root[data-theme='light'] .skill-toast {
+    background: var(--sl-color-white);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  }
+
+  :root[data-theme='light'] .toast-title {
+    color: var(--sl-color-black);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skill-toast {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { SKILLS, skillStatus, rankOf } from '../data/skills';
+  import { watched, paintSkillStates } from '../scripts/skill-progress';
+
+  let hideTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function list(names: string[]): string {
+    if (names.length <= 1) return names.join('');
+    return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+  }
+
+  function show(slug: string) {
+    const toast = document.querySelector<HTMLElement>('.skill-toast');
+    if (!toast) return;
+    // Inside the content column, Starlight's right sidebar would cover it.
+    if (toast.parentElement !== document.body) document.body.appendChild(toast);
+
+    const before = (s: string) => s !== slug && watched(s);
+    const learned: string[] = [];
+    const practiced: string[] = [];
+    const gained = new Set<string>();
+    for (const skill of SKILLS) {
+      const was = rankOf(skillStatus(skill, before));
+      const now = rankOf(skillStatus(skill, watched));
+      if (now > was) {
+        gained.add(skill.id);
+        (now === 2 ? practiced : learned).push(skill.name);
+      }
+    }
+    if (gained.size === 0) return;
+
+    toast.querySelectorAll<HTMLElement>('[data-skill-id]').forEach((el) => {
+      el.hidden = !gained.has(el.dataset.skillId!);
+    });
+    paintSkillStates(toast);
+
+    const parts: string[] = [];
+    if (learned.length) parts.push(`Skill${learned.length > 1 ? 's' : ''} learned: ${list(learned)}.`);
+    if (practiced.length) parts.push(`Skill${practiced.length > 1 ? 's' : ''} practiced: ${list(practiced)}.`);
+    toast.querySelector('.toast-title')!.textContent = parts.join(' ');
+
+    toast.hidden = false;
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => (toast.hidden = true), 7000);
+  }
+
+  window.addEventListener('qp:progress-update', (e) => {
+    const detail = (e as CustomEvent).detail as { slug?: string; isCompleted?: boolean } | undefined;
+    if (detail?.slug && detail.isCompleted) show(detail.slug);
+  });
+
+  document.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('.toast-close')) {
+      document.querySelector<HTMLElement>('.skill-toast')!.hidden = true;
+    }
+  });
+</script>
