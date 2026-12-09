@@ -45,9 +45,9 @@ const released = SKILLS.filter((s) => !s.planned).length;
 
   .teaser-title {
     margin: 0;
-    font-family: var(--qp-tile-serif);
-    font-size: 1.6rem;
-    font-weight: 600;
+    font-family: var(--qp-pixel-font);
+    font-size: 1.5rem;
+    font-weight: 700;
     line-height: 1.1;
     color: var(--sl-color-white);
   }
@@ -66,7 +66,7 @@ const released = SKILLS.filter((s) => !s.planned).length;
   .teaser-tiles {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0.4rem;
     list-style: none;
     padding: 0;
     margin: 0 0 0 auto;
@@ -80,11 +80,6 @@ const released = SKILLS.filter((s) => !s.planned).length;
     .teaser-tiles {
       margin-left: 0;
     }
-  }
-
-  :root[data-theme='light'] .teaser-title,
-  :root[data-theme='light'] .teaser-count strong {
-    color: var(--sl-color-black);
   }
 </style>
 

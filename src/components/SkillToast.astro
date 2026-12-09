@@ -51,17 +51,8 @@ import SkillTile from './SkillTile.astro';
     gap: 0.35rem;
   }
 
-  .toast-tiles .skill-tile.tile-mini {
-    width: 2.6rem;
-    height: 2.6rem;
-  }
-
   .toast-tiles .skill-tile[hidden] {
     display: none;
-  }
-
-  .toast-tiles .tile-symbol {
-    font-size: 1.3rem;
   }
 
   .toast-text {
@@ -97,12 +88,7 @@ import SkillTile from './SkillTile.astro';
   }
 
   :root[data-theme='light'] .skill-toast {
-    background: var(--sl-color-white);
     box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
-  }
-
-  :root[data-theme='light'] .toast-title {
-    color: var(--sl-color-black);
   }
 
   @media (prefers-reduced-motion: reduce) {

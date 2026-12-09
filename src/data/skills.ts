@@ -52,8 +52,7 @@ export const LANES: Lane[] = [
 
 export interface SkillSpec {
   id: string;
-  /** Element-style symbol: a capital and at most one lower-case letter. */
-  symbol: string;
+  /** 8-bit icon: public/skills/<id>.png, 32x32 (see assets-src/skill-icons). */
   /** Name on the tile. */
   short: string;
   /** Full name in the detail panel. */
@@ -77,40 +76,40 @@ export interface SkillSpec {
 const SPECS: SkillSpec[] = [
   // Mathematical toolkit
   {
-    id: 'functions', symbol: 'Fn', short: 'Functions', name: 'Functions and their domains',
+    id: 'functions', short: 'Functions', name: 'Functions and their domains',
     outcome: 'Read what a function maps, and say where its domain ends and the physics stops applying.',
     lane: 'math', col: 0, row: 0, requires: [],
     lecture: { chapter: 'functions', at: 'Function Domains' },
     practice: { chapter: 'functions' },
   },
   {
-    id: 'calculus', symbol: 'Ca', short: 'Calculus', name: 'Derivatives and integrals',
+    id: 'calculus', short: 'Calculus', name: 'Derivatives and integrals',
     outcome: 'Explain where derivatives and integrals come from, and use them on physical quantities.',
     lane: 'math', col: 1, row: 0, requires: ['functions'],
     lecture: { chapter: 'calculus', at: 'Where Derivatives Come From' },
     practicePlanned: 'Master Calculus: 5 Practice Problems',
   },
   {
-    id: 'complex-numbers', symbol: 'Cx', short: 'Complex numbers', name: 'Complex numbers and phase',
+    id: 'complex-numbers', short: 'Complex numbers', name: 'Complex numbers and phase',
     outcome: "Work with magnitudes, conjugates and phase angles, and use Euler's formula to describe waves.",
     lane: 'math', col: 1, row: 1, requires: ['functions'],
     lecture: { chapter: 'complex-numbers', at: "Phase Angle & Euler's Formula" },
     practice: { chapter: 'complex-numbers' },
   },
   {
-    id: 'partial-derivatives', symbol: 'Pd', short: 'Partial derivatives', name: 'Partial derivatives',
+    id: 'partial-derivatives', short: 'Partial derivatives', name: 'Partial derivatives',
     outcome: 'Take a partial derivative while holding the right variables fixed, and write a total differential.',
     lane: 'math', col: 2, row: 0, requires: ['calculus'],
     lecture: { chapter: 'multivariate-derivatives', at: 'Linear Partial Derivatives' },
   },
   {
-    id: 'differential-equations', symbol: 'De', short: 'Differential equations', name: 'Differential equations',
+    id: 'differential-equations', short: 'Differential equations', name: 'Differential equations',
     outcome: 'Set up and read ordinary and partial differential equations, starting from the harmonic oscillator.',
     lane: 'math', col: 3, row: 0, requires: ['partial-derivatives'],
     lecture: { chapter: 'multivariate-derivatives', at: 'Differential Equations' },
   },
   {
-    id: 'jacobians', symbol: 'Jc', short: 'Coordinates', name: 'Coordinate systems and Jacobians',
+    id: 'jacobians', short: 'Coordinates', name: 'Coordinate systems and Jacobians',
     outcome: 'Change to polar or spherical coordinates and carry the Jacobian into an integral.',
     lane: 'math', col: 3, row: 1, requires: ['partial-derivatives'],
     lecture: { chapter: 'coordinate-systems', at: 'Jacobians' },
@@ -118,55 +117,55 @@ const SPECS: SkillSpec[] = [
 
   // VI. Energy and thermodynamics
   {
-    id: 'work', symbol: 'Wk', short: 'Work', name: 'Reversible and irreversible work',
+    id: 'work', short: 'Work', name: 'Reversible and irreversible work',
     outcome: 'Compute the work of a gas expanding or compressed, reversibly or not, and compare them around a cycle.',
     lane: 'energy', col: 2, row: 0, requires: ['calculus'],
     lecture: { chapter: 'path-and-state', at: 'Irreversible Work' },
   },
   {
-    id: 'state-and-path', symbol: 'Sp', short: 'State and path', name: 'State and path functions',
+    id: 'state-and-path', short: 'State and path', name: 'State and path functions',
     outcome: 'Tell a state function from a path function, and show it with a cyclic integral.',
     lane: 'energy', col: 3, row: 1, requires: ['partial-derivatives'],
     lecture: { chapter: 'path-and-state', at: 'Introduction: What are Path Functions?' },
   },
   {
-    id: 'carnot', symbol: 'Cn', short: 'Carnot cycle', name: 'The Carnot cycle',
+    id: 'carnot', short: 'Carnot cycle', name: 'The Carnot cycle',
     outcome: 'Follow a Carnot engine through its four steps and find its efficiency from two temperatures.',
     lane: 'energy', col: 3, row: 0, requires: ['work'],
     lecture: { chapter: 'entropy-carnot-cycle', at: 'History: The Carnot Cycle' },
   },
   {
-    id: 'enthalpy', symbol: 'Uh', short: 'Enthalpy', name: 'Internal energy and enthalpy',
+    id: 'enthalpy', short: 'Enthalpy', name: 'Internal energy and enthalpy',
     outcome: 'Say when to use U and when to use H, and why H = U + PV is the heat at constant pressure.',
     lane: 'energy', col: 4, row: 1, requires: ['state-and-path'],
     lecture: { chapter: 'internal-energy-enthalpy', at: 'Enthalpy' },
   },
   {
-    id: 'second-law', symbol: 'Se', short: 'Second law', name: 'Entropy and the second law',
+    id: 'second-law', short: 'Second law', name: 'Entropy and the second law',
     outcome: 'Use the second law and the Clausius inequality to decide which changes can happen on their own.',
     lane: 'energy', col: 4, row: 0, requires: ['carnot', 'state-and-path'],
     lecture: { chapter: 'entropy-carnot-cycle', at: 'The Second Law' },
   },
   {
-    id: 'hess', symbol: 'Hs', short: "Hess's law", name: "Hess's law",
+    id: 'hess', short: "Hess's law", name: "Hess's law",
     outcome: 'Predict a reaction enthalpy from standard heats of formation, by any path you like.',
     lane: 'energy', col: 5, row: 1, requires: ['enthalpy'],
     lecture: { chapter: 'thermochemistry', at: "Hess's Law & Path Independence" },
   },
   {
-    id: 'heat-capacity', symbol: 'Cp', short: 'Heat capacity', name: 'Heat capacity',
+    id: 'heat-capacity', short: 'Heat capacity', name: 'Heat capacity',
     outcome: 'Relate heat capacities at constant pressure and volume, and explain why Cp − Cv = R for an ideal gas.',
     lane: 'energy', col: 5, row: 2, requires: ['enthalpy'],
     lecture: { chapter: 'internal-energy-enthalpy', at: 'Heat Capacity' },
   },
   {
-    id: 'gibbs', symbol: 'Gb', short: 'Gibbs energy', name: 'Helmholtz and Gibbs energies',
+    id: 'gibbs', short: 'Gibbs energy', name: 'Helmholtz and Gibbs energies',
     outcome: 'Find the most work a process can do from its Helmholtz or Gibbs energy.',
     lane: 'energy', col: 5, row: 0, requires: ['second-law', 'enthalpy'],
     planned: 'Helmholtz and Gibbs Energies',
   },
   {
-    id: 'kirchhoff', symbol: 'Kf', short: "Kirchhoff's law", name: "Kirchhoff's law",
+    id: 'kirchhoff', short: "Kirchhoff's law", name: "Kirchhoff's law",
     outcome: 'Carry a reaction enthalpy from one temperature to another with the heat capacities.',
     lane: 'energy', col: 6, row: 1, requires: ['hess', 'heat-capacity'],
     lecture: { chapter: 'thermochemistry', at: "Kirchhoff's Law & Temperature Dependence" },
@@ -174,13 +173,13 @@ const SPECS: SkillSpec[] = [
 
   // X. Visualization
   {
-    id: 'microstates', symbol: 'Ms', short: 'Microstates', name: 'Entropy as microstates',
+    id: 'microstates', short: 'Microstates', name: 'Entropy as microstates',
     outcome: 'Connect entropy to the number of ways energy can be spread out, S = k ln Ω.',
     lane: 'visualization', col: 5, row: 0, requires: ['second-law'],
     lecture: { chapter: 'entropy-carnot-cycle', at: 'Microscopic View: Dispersion of Energy' },
   },
   {
-    id: 'molecular-motion', symbol: 'Mo', short: 'Molecular motion', name: 'Heat capacity from molecular motion',
+    id: 'molecular-motion', short: 'Molecular motion', name: 'Heat capacity from molecular motion',
     outcome: 'Explain a heat capacity from the motions a molecule can store energy in.',
     lane: 'visualization', col: 6, row: 0, requires: ['heat-capacity'],
     lecture: { chapter: 'internal-energy-enthalpy', at: 'Molecular Interpretation' },
@@ -316,7 +315,7 @@ export function rankOf(status: SkillStatus): number {
 // ---------------------------------------------------------------------------
 // Layout of the tree, in px. Lanes stack top to bottom; tiles sit on a grid.
 
-export const TILE = { w: 96, h: 108 };
+export const TILE = { w: 104, h: 134 };
 export const GAP = { col: 48, row: 16 };
 export const LANE = { head: 44, pad: 16, gap: 10 };
 
@@ -357,6 +356,19 @@ export function layoutTree(): TreeLayout {
     });
   }
 
+  // Right-angle paths turn in the gap left of the target's column. Each source
+  // feeding a gap gets its own vertical track, so lines from different
+  // skills never run on top of each other.
+  const tracks = new Map<string, number>();
+  for (let col = 1; col < cols; col++) {
+    const sources = [
+      ...new Set(SKILLS.filter((s) => s.col === col).flatMap((s) => s.requires)),
+    ].sort((a, b) => pos.get(a)!.y - pos.get(b)!.y);
+    sources.forEach((id, i) => {
+      tracks.set(`${col}:${id}`, Math.round((GAP.col * (i + 1)) / (sources.length + 1)));
+    });
+  }
+
   const edges = SKILLS.flatMap((s) =>
     s.requires.map((r) => {
       const a = pos.get(r)!;
@@ -365,9 +377,8 @@ export function layoutTree(): TreeLayout {
       const y1 = a.y + TILE.h / 2;
       const x2 = b.x;
       const y2 = b.y + TILE.h / 2;
-      // Horizontal control points keep the curve inside the gap between columns.
-      const c = Math.min(GAP.col * 0.75, (x2 - x1) / 2);
-      return { from: r, to: s.id, d: `M${x1} ${y1} C${x1 + c} ${y1} ${x2 - c} ${y2} ${x2} ${y2}` };
+      const xm = x2 - GAP.col + tracks.get(`${s.col}:${r}`)!;
+      return { from: r, to: s.id, d: `M${x1} ${y1} H${xm} V${y2} H${x2}` };
     })
   );
 

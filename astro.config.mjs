@@ -17,6 +17,8 @@ export default defineConfig({
       description: 'Interactive video textbooks for physical chemistry, physics, and mathematics by Professor Justin Lorieau.',
       customCss: [
         'katex/dist/katex.min.css',
+        '@fontsource/silkscreen/400.css',
+        '@fontsource/silkscreen/700.css',
         './src/styles/custom.css',
         './src/styles/skills.css',
       ],

@@ -67,11 +67,11 @@ const laneOf = (id: string) => SKILL_BY_ID.get(id)!.lane;
   </div>
 
   <ul class="tree-legend" aria-label="Tile key">
-    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="open"><span class="tile-symbol">Aa</span></span> Not started</li>
-    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="next"><span class="tile-symbol">Aa</span></span> Ready: its prerequisites are learned</li>
-    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="learned"><span class="tile-symbol">Aa</span></span> Learned: lecture watched</li>
-    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="practiced"><span class="tile-symbol">Aa</span></span> Practiced: problem set solved</li>
-    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="planned"><span class="tile-symbol">Aa</span></span> Video in production</li>
+    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="open"><img class="tile-icon" src="/skills/hess.png" width="40" height="40" alt="" /></span> Not started</li>
+    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="next"><img class="tile-icon" src="/skills/hess.png" width="40" height="40" alt="" /></span> Ready: its prerequisites are learned</li>
+    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="learned"><img class="tile-icon" src="/skills/hess.png" width="40" height="40" alt="" /></span> Learned: lecture watched</li>
+    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="practiced"><img class="tile-icon" src="/skills/hess.png" width="40" height="40" alt="" /></span> Practiced: problem set solved</li>
+    <li><span class="skill-tile tile-mini" data-lane="energy" data-status="planned"><img class="tile-icon" src="/skills/hess.png" width="40" height="40" alt="" /></span> Video in production</li>
   </ul>
 
   <section id="skill-detail" class="skill-detail" aria-live="polite">
@@ -184,15 +184,15 @@ const laneOf = (id: string) => SKILL_BY_ID.get(id)!.lane;
 <style>
   .skill-tree-page {
     --tree-ink: var(--sl-color-white);
-    max-width: 66rem;
+    max-width: 68rem;
   }
 
   .tree-header h1 {
-    font-family: var(--qp-tile-serif);
-    font-size: clamp(2.4rem, 5vw, 3.4rem);
-    font-weight: 600;
+    font-family: var(--qp-pixel-font);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 700;
     line-height: 1.05;
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
     color: var(--tree-ink);
     margin: 0.5rem 0 0.75rem;
   }
@@ -258,8 +258,8 @@ const laneOf = (id: string) => SKILL_BY_ID.get(id)!.lane;
     color: var(--sl-color-gray-2);
   }
   .lane-numeral {
-    font-family: var(--qp-tile-serif);
-    font-size: 1.15rem;
+    font-family: var(--qp-pixel-font);
+    font-size: 1.05rem;
     color: var(--lane);
   }
 
@@ -272,20 +272,21 @@ const laneOf = (id: string) => SKILL_BY_ID.get(id)!.lane;
 
   .bond {
     fill: none;
-    stroke: var(--sl-color-gray-5);
-    stroke-width: 1.5;
-    transition: stroke 0.2s, stroke-width 0.2s;
+    stroke: var(--sl-color-gray-4);
+    stroke-width: 3;
+    stroke-dasharray: 3 5;
+    shape-rendering: crispEdges;
+    transition: stroke 0.2s;
   }
   .bond[data-lane='math'] { --lane: var(--qp-lane-math); }
   .bond[data-lane='energy'] { --lane: var(--qp-lane-energy); }
   .bond[data-lane='visualization'] { --lane: var(--qp-lane-visualization); }
   .bond.is-formed {
-    stroke: color-mix(in srgb, var(--lane) 70%, transparent);
-    stroke-width: 2;
+    stroke: var(--lane);
+    stroke-dasharray: none;
   }
   .bond.is-related {
     stroke: var(--tree-ink);
-    stroke-width: 2.5;
   }
 
   .tree-node {
@@ -294,10 +295,11 @@ const laneOf = (id: string) => SKILL_BY_ID.get(id)!.lane;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
   .tree-node:hover {
-    transform: translateY(-2px);
+    transform: translate(-2px, -2px);
   }
   .tree-node[aria-pressed='true'] {
-    box-shadow: 0 0 0 3px var(--sl-color-black), 0 0 0 5px var(--tree-ink);
+    outline: 3px solid var(--tree-ink);
+    outline-offset: 3px;
   }
   .tree-node:focus-visible,
   .skill-chip:focus-visible {
@@ -323,11 +325,7 @@ const laneOf = (id: string) => SKILL_BY_ID.get(id)!.lane;
     margin: 0;
   }
   .tree-legend .skill-tile.tile-mini {
-    width: 1.6rem;
-    height: 1.6rem;
-  }
-  .tree-legend .tile-symbol {
-    font-size: 0.8rem;
+    flex: none;
   }
 
   /* Detail panel */
@@ -358,9 +356,8 @@ const laneOf = (id: string) => SKILL_BY_ID.get(id)!.lane;
   }
 
   .detail-name {
-    font-family: var(--qp-tile-serif);
-    font-size: 1.85rem;
-    font-weight: 600;
+    font-size: 1.7rem;
+    font-weight: 700;
     line-height: 1.15;
     color: var(--tree-ink);
     margin: 0.2rem 0 0.6rem;
@@ -465,12 +462,7 @@ const laneOf = (id: string) => SKILL_BY_ID.get(id)!.lane;
     }
   }
 
-  :root[data-theme='light'] .skill-tree-page {
-    --tree-ink: var(--sl-color-black);
-  }
-  :root[data-theme='light'] .tree-node[aria-pressed='true'] {
-    box-shadow: 0 0 0 3px var(--sl-color-white), 0 0 0 5px var(--tree-ink);
-  }
+  
 </style>
 
 <script>

@@ -1,6 +1,6 @@
 ---
 // src/components/SkillTile.astro
-// One skill drawn as an element tile. The tag is a span unless `as` says
+// One skill drawn as an 8-bit icon card. The tag is a span unless `as` says
 // otherwise (the tree uses buttons, chapter rows use links). The status is
 // painted in the browser from the reader's progress (skill-progress.ts).
 import type { Skill } from '../data/skills';
@@ -36,6 +36,9 @@ const sizeClass = size === 'full' ? '' : `tile-${size}`;
       {skill.maxRank === 2 && <i class:list={['pip', { 'pip-planned': skill.practices.length === 0 }]}></i>}
     </span>
   </span>
-  <span class="tile-symbol" aria-hidden="true">{skill.symbol}</span>
+  <img class="tile-icon" src={`/skills/${skill.id}.png`} width="40" height="40" alt="" decoding="async" />
   <span class="tile-name">{skill.short}</span>
+  {skill.maxRank === 2 && size !== 'mini' && (
+    <img class="tile-star" src="/skills/practiced-star.png" width="40" height="40" alt="" />
+  )}
 </Tag>

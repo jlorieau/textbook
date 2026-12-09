@@ -1,19 +1,22 @@
-/* Skill tiles: element-style squares used by the skill tree, chapter rows,
-   the progress toast and the homepage. A tile's lane sets --lane; its
-   data-status (open, next, learned, practiced, planned) sets its look. */
+/* Skill tiles: 8-bit icon cards used by the skill tree, chapter rows, the
+   progress notice and the homepage. A tile's lane sets --lane; its
+   data-status (open, next, learned, practiced, planned) sets its look.
+   Icons are 40x40 sprites (public/skills), only ever scaled by whole numbers. */
 
 :root {
   --qp-lane-math: #a78bfa;
   --qp-lane-energy: #fbbf24;
   --qp-lane-visualization: #22d3ee;
-  --qp-tile-ink: #0f172a;
-  --qp-tile-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --qp-pixel-font: 'Silkscreen', system-ui, sans-serif;
+  --qp-pixel-ink: #000;
+  --qp-pixel-plate: #1c1d26;
 }
 
 :root[data-theme='light'] {
   --qp-lane-math: #6d28d9;
   --qp-lane-energy: #b45309;
   --qp-lane-visualization: #0e7490;
+  --qp-pixel-plate: #f4f4f7;
 }
 
 .skill-tile[data-lane='math'] { --lane: var(--qp-lane-math); }
@@ -21,16 +24,19 @@
 .skill-tile[data-lane='visualization'] { --lane: var(--qp-lane-visualization); }
 
 .skill-tile {
+  --frame: var(--sl-color-gray-5);
   position: relative;
   box-sizing: border-box;
   display: inline-grid;
   grid-template-rows: auto 1fr auto;
-  width: 96px;
-  height: 108px;
-  padding: 6px 7px 8px;
-  border: 1.5px solid var(--sl-color-gray-5);
-  border-radius: 4px;
-  background: var(--sl-color-black);
+  justify-items: center;
+  width: 104px;
+  height: 134px;
+  padding: 5px 6px 7px;
+  border: 3px solid var(--qp-pixel-ink);
+  border-radius: 0;
+  background: var(--qp-pixel-plate);
+  box-shadow: inset 0 0 0 2px var(--frame), 4px 4px 0 0 rgba(0, 0, 0, 0.5);
   color: var(--sl-color-gray-3);
   font: inherit;
   text-align: center;
@@ -42,8 +48,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.72rem;
-  font-variant-numeric: tabular-nums;
+  justify-self: stretch;
+  padding: 0 2px;
+  font-family: var(--qp-pixel-font);
+  font-size: 0.75rem;
 }
 
 .skill-tile .tile-pips {
@@ -52,24 +60,23 @@
 }
 
 .skill-tile .pip {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
-  opacity: 0.7;
+  width: 6px;
+  height: 6px;
+  border: 2px solid currentColor;
+  opacity: 0.6;
 }
 
 .skill-tile .pip.pip-planned {
   border-style: dotted;
 }
 
-.skill-tile .tile-symbol {
+.skill-tile .tile-icon {
   align-self: center;
-  font-family: var(--qp-tile-serif);
-  font-size: 2.15rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--sl-color-gray-2);
+  width: 80px;
+  height: 80px;
+  image-rendering: pixelated;
+  filter: grayscale(1) brightness(0.55);
+  transition: filter 0.2s;
 }
 
 .skill-tile .tile-name {
@@ -81,23 +88,35 @@
   justify-content: center;
 }
 
-/* Ready to learn: every prerequisite learned. */
-.skill-tile[data-status='next'] {
-  border-color: var(--lane);
-  color: var(--sl-color-gray-2);
-}
-.skill-tile[data-status='next'] .tile-symbol {
-  color: var(--sl-color-gray-2);
+.skill-tile .tile-star {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 40px;
+  height: 40px;
+  image-rendering: pixelated;
+  display: none;
 }
 
-/* Learned: lecture watched. */
-.skill-tile[data-status='learned'] {
-  border-color: var(--lane);
-  background: color-mix(in srgb, var(--lane) 26%, var(--sl-color-black));
+/* Ready to learn: every prerequisite learned. Still grey, but lit. */
+.skill-tile[data-status='next'] {
+  --frame: var(--lane);
+  color: var(--sl-color-gray-2);
+}
+.skill-tile[data-status='next'] .tile-icon {
+  filter: grayscale(1) brightness(0.95);
+}
+
+/* Learned: lecture watched. Full colour. */
+.skill-tile[data-status='learned'],
+.skill-tile[data-status='practiced'] {
+  --frame: var(--lane);
+  background: color-mix(in srgb, var(--lane) 18%, var(--qp-pixel-plate));
   color: var(--sl-color-white);
 }
-.skill-tile[data-status='learned'] .tile-symbol {
-  color: var(--lane);
+.skill-tile[data-status='learned'] .tile-icon,
+.skill-tile[data-status='practiced'] .tile-icon {
+  filter: none;
 }
 .skill-tile[data-status='learned'] .pip:first-child,
 .skill-tile[data-status='practiced'] .pip {
@@ -105,78 +124,90 @@
   opacity: 1;
 }
 
-/* Practiced: problem set solved too. */
-.skill-tile[data-status='practiced'] {
-  border-color: var(--lane);
-  background: var(--lane);
-  color: var(--qp-tile-ink);
+/* Practiced: problem set solved too. The star medal pins to the corner,
+   standing in for the rank pips it covers. */
+.skill-tile[data-status='practiced'] .tile-star {
+  display: block;
 }
-.skill-tile[data-status='practiced'] .tile-symbol {
-  color: var(--qp-tile-ink);
+.skill-tile[data-status='practiced']:not(.tile-mini) .tile-pips {
+  visibility: hidden;
 }
 
-/* In production: a predicted element, drawn as a gap in the table. */
+/* In production: a silhouette, like an item not found yet. */
 .skill-tile[data-status='planned'] {
   border-style: dashed;
   border-color: var(--sl-color-gray-4);
   background: transparent;
+  box-shadow: none;
   color: var(--sl-color-gray-4);
 }
-.skill-tile[data-status='planned'] .tile-symbol {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--sl-color-gray-3);
+.skill-tile[data-status='planned'] .tile-icon {
+  filter: brightness(0);
+  opacity: 0.55;
 }
 
 :root[data-theme='light'] .skill-tile {
-  background: var(--sl-color-white);
+  box-shadow: inset 0 0 0 2px var(--frame), 4px 4px 0 0 rgba(15, 23, 42, 0.25);
 }
-:root[data-theme='light'] .skill-tile[data-status='learned'] {
-  background: color-mix(in srgb, var(--lane) 16%, white);
-  color: var(--sl-color-black);
+:root[data-theme='light'] .skill-tile .tile-icon {
+  filter: grayscale(1) opacity(0.45);
 }
-:root[data-theme='light'] .skill-tile[data-status='practiced'] {
-  color: white;
+:root[data-theme='light'] .skill-tile[data-status='next'] .tile-icon {
+  filter: grayscale(1) opacity(0.85);
 }
-:root[data-theme='light'] .skill-tile[data-status='practiced'] .tile-symbol {
-  color: white;
-}
-:root[data-theme='light'] .skill-tile[data-status='planned'] {
-  background: transparent;
+:root[data-theme='light'] .skill-tile[data-status='learned'] .tile-icon,
+:root[data-theme='light'] .skill-tile[data-status='practiced'] .tile-icon {
+  filter: none;
 }
 
-/* Small tiles: symbol only, for inline use. */
+:root[data-theme='light'] .skill-tile[data-status='planned'] .tile-icon {
+  filter: brightness(0);
+  opacity: 0.2;
+}
+
+/* Small tiles: icon only (1x), for inline use. */
 .skill-tile.tile-mini {
-  width: 2.1rem;
-  height: 2.1rem;
-  padding: 0;
+  width: 48px;
+  height: 48px;
+  padding: 1px;
   grid-template-rows: 1fr;
   place-items: center;
-  border-width: 1.5px;
-  border-radius: 3px;
+  border-width: 2px;
+  box-shadow: inset 0 0 0 1px var(--frame), 2px 2px 0 0 rgba(0, 0, 0, 0.5);
 }
 .skill-tile.tile-mini .tile-top,
-.skill-tile.tile-mini .tile-name {
+.skill-tile.tile-mini .tile-name,
+.skill-tile.tile-mini .tile-star {
   display: none;
 }
-.skill-tile.tile-mini .tile-symbol {
-  font-size: 1.05rem;
+.skill-tile.tile-mini .tile-icon {
+  width: 40px;
+  height: 40px;
 }
 
+/* Large tiles: 3x icon, for the detail panel. */
 .skill-tile.tile-large {
-  width: 132px;
-  height: 148px;
-  padding: 9px 10px 12px;
+  width: 148px;
+  height: 184px;
+  padding: 7px 8px 10px;
 }
 .skill-tile.tile-large .tile-top {
   font-size: 0.85rem;
 }
 .skill-tile.tile-large .pip {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
 }
-.skill-tile.tile-large .tile-symbol {
-  font-size: 3.2rem;
+.skill-tile.tile-large .tile-icon {
+  width: 120px;
+  height: 120px;
 }
 .skill-tile.tile-large .tile-name {
   font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-tile .tile-icon {
+    transition: none;
+  }
 }
