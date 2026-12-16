@@ -162,7 +162,7 @@ const SPECS: SkillSpec[] = [
     id: 'gibbs', short: 'Gibbs energy', name: 'Helmholtz and Gibbs energies',
     outcome: 'Find the most work a process can do from its Helmholtz or Gibbs energy.',
     lane: 'energy', col: 5, row: 0, requires: ['second-law', 'enthalpy'],
-    planned: 'Helmholtz and Gibbs Energies',
+    lecture: { chapter: 'helmholtz-gibbs-energies', at: 'The Maximum Work' },
   },
   {
     id: 'kirchhoff', short: "Kirchhoff's law", name: "Kirchhoff's law",
