@@ -1,6 +1,6 @@
 # Skill tree icons: prompts
 
-Made with Antigravity (Gemini image generation), two 3×3 sprite sheets, then
+Made with Antigravity (Gemini image generation), as 3×3 sprite sheets, then
 sliced and snapped to a 40×40 pixel grid by `slice_icons.py` into
 `public/skills/<skill-id>.png`.
 
@@ -43,3 +43,19 @@ classic console RPG. Cells, left to right, top to bottom:
 7. Two white dice showing different faces, tumbling.
 8. A molecule of three colored balls joined by short springs, with small motion lines.
 9. A gold five-pointed star medal with a red ribbon.
+
+## Sheet C (output: sheet_c)
+
+Two skills, several designs each; cells 1 and 5 are the ones used. Cells 1 to 4 are for the
+Legendre transform (a tangent line and its intercept), 5 to 9 for the fundamental equation (heat and
+work changing one store of energy).
+
+1. Thick white L-shaped axes, a thick blue U-shaped curve, and a thick straight yellow line touching the bottom right of the curve and running down to the left until it hits the vertical axis, with a big red ball where it hits the axis.
+2. A thick blue bowl-shaped curve wrapped by five thick straight yellow lines that each touch it, like a curve made out of its tangent lines.
+3. A thick orange curve on the left and a thick green curve on the right, with two curved white arrows between them forming a swap loop.
+4. A brown wooden ramp leaning against a tall white post, with a big red ball on the post at the exact spot where the ramp meets it.
+5. A glowing yellow cube in the middle, an orange flame touching its left side and a grey metal piston pushing on its right side.
+6. A golden balance scale with an orange flame on the left pan and a grey metal gear on the right pan.
+7. A closed wooden treasure chest with a yellow lightning bolt on its front, an orange flame on its left and a grey gear on its right.
+8. An orange flame and a grey metal gear joined side by side by a thick golden ring around both.
+9. A grey stone foundation block carrying two short pillars, one orange with a flame on top and one blue with a grey piston on top.

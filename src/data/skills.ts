@@ -114,6 +114,12 @@ const SPECS: SkillSpec[] = [
     lane: 'math', col: 3, row: 1, requires: ['partial-derivatives'],
     lecture: { chapter: 'coordinate-systems', at: 'Jacobians' },
   },
+  {
+    id: 'legendre', short: 'Legendre transform', name: 'The Legendre transform',
+    outcome: "Swap a function's variable for its slope, and keep all its information by using the tangent line's intercept.",
+    lane: 'math', col: 3, row: 2, requires: ['partial-derivatives'],
+    lecture: { chapter: 'helmholtz-gibbs-energies', at: 'The Legendre Transform' },
+  },
 
   // VI. Energy and thermodynamics
   {
@@ -169,6 +175,12 @@ const SPECS: SkillSpec[] = [
     outcome: 'Carry a reaction enthalpy from one temperature to another with the heat capacities.',
     lane: 'energy', col: 6, row: 1, requires: ['hess', 'heat-capacity'],
     lecture: { chapter: 'thermochemistry', at: "Kirchhoff's Law & Temperature Dependence" },
+  },
+  {
+    id: 'fundamental-equation', short: 'Fundamental equation', name: 'The fundamental equation',
+    outcome: 'Write dU = T dS − P dV, read T and P as slopes of U, and derive the matching equations for H, A and G.',
+    lane: 'energy', col: 6, row: 0, requires: ['gibbs', 'legendre'],
+    lecture: { chapter: 'helmholtz-gibbs-energies', at: 'The Fundamental Equation' },
   },
 
   // X. Visualization

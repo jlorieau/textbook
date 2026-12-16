@@ -30,6 +30,12 @@ SHEETS = {
         "heat-capacity", "gibbs", "kirchhoff",
         "microstates", "molecular-motion", "practiced-star",
     ],
+    # Alternative designs for two skills; None is a design that wasn't used.
+    "sheet_c.png": [
+        "legendre", None, None,
+        None, "fundamental-equation", None,
+        None, None, None,
+    ],
 }
 
 
@@ -81,6 +87,8 @@ def main() -> None:
         w, h = sheet.width // 3, sheet.height // 3
         inset = int(w * 0.03)  # stay clear of a neighbour's stray pixels
         for i, skill_id in enumerate(ids):
+            if skill_id is None:
+                continue
             col, row = i % 3, i // 3
             cell = sheet.crop((col * w + inset, row * h + inset, (col + 1) * w - inset, (row + 1) * h - inset))
             snap(cell).save(OUT / f"{skill_id}.png", optimize=True)
