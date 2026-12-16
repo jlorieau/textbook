@@ -41,7 +41,7 @@ export const thermodynamicsBook: BookData = defineBook({
         },
         {
           id: 'multivariate-derivatives',
-          title: 'Partial Derivatives and How Nature is Built on Them',
+          title: 'Partial Derivatives and Differential Equations in Nature',
           shortTitle: 'Multivariate Derivatives',
           duration: '27:25',
           youtubeId: 'T_exLbnfLOo',
@@ -93,7 +93,7 @@ export const thermodynamicsBook: BookData = defineBook({
         },
         {
           id: 'internal-energy-enthalpy',
-          title: 'Why Thermodynamics Needs Both Internal Energy and Enthalpy',
+          title: 'Internal Energy and Enthalpy: Where Does the Heat Go?',
           shortTitle: 'Internal Energy & Enthalpy',
           duration: '18:50',
           youtubeId: '6ka-H1xyLUA',
@@ -117,7 +117,7 @@ export const thermodynamicsBook: BookData = defineBook({
         },
         {
           id: 'thermochemistry',
-          title: 'Thermochemistry, a Cornerstone of Chemistry',
+          title: 'Thermochemistry: How to Predict the Heat of Any Reaction',
           shortTitle: 'Thermochemistry',
           duration: '15:39',
           youtubeId: 'CSii7oMhT6M',

@@ -18,7 +18,7 @@ export const quantumMechanicsBook: BookData = defineBook({
       chapters: [
         {
           id: 'functions',
-          title: "What Most Don't Get About Functions",
+          title: "Functions: What They Really Are and When They Fail",
           shortTitle: 'Functions & Validity Domains',
           duration: '11:42',
           youtubeId: 'cXXh_VzG5tc',
@@ -76,7 +76,7 @@ export const quantumMechanicsBook: BookData = defineBook({
         },
         {
           id: 'multivariate-derivatives',
-          title: 'Partial Derivatives and How Nature is Built on Them',
+          title: 'Partial Derivatives and Differential Equations in Nature',
           shortTitle: 'Multivariate Derivatives',
           duration: '27:25',
           youtubeId: 'T_exLbnfLOo',
@@ -98,7 +98,7 @@ export const quantumMechanicsBook: BookData = defineBook({
         },
         {
           id: 'coordinate-systems',
-          title: 'Why Cartesian Makes Math Harder Than It Needs to Be',
+          title: 'Coordinate Systems: Why Cartesian Makes Math Harder',
           shortTitle: 'Curvilinear Coordinate Systems',
           duration: '20:45',
           youtubeId: '1aevpFm6pEU',
